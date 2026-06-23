@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ครบรอบ 2 เดือน 💕</title>
+
+<!-- ================= GOOGLE FONTS ================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===================================================================
+     CONFIG — แก้ค่าตรงนี้ได้เลย (สี / ฟอนต์ปรับใน CSS, ข้อความปรับใน JS ด้านล่าง)
+     =================================================================== */
+  :root{
+    --bg:        #fbf7f4;   /* พื้นหลังครีมนวล */
+    --card:      #ffffff;
+    --ink:       #3a3340;   /* สีตัวอักษรหลัก */
+    --soft:      #8d8597;   /* สีตัวอักษรรอง */
+    --accent:    #e8a0ad;   /* ชมพูพาสเทล */
+    --accent-2:  #d98a98;
+    --line:      #efe7e2;
+    --shadow:    0 18px 50px -20px rgba(168,120,130,.35);
+    --radius:    26px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Mali',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== floating hearts / petals layer ===== */
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .petal{
+    position:absolute;top:-40px;
+    font-size:18px;opacity:0;
+    animation:fall linear forwards;
+    will-change:transform;
+    user-select:none;
+  }
+  @keyframes fall{
+    0%{opacity:0;transform:translateY(-40px) translateX(0) rotate(0deg)}
+    10%{opacity:.9}
+    90%{opacity:.9}
+    100%{opacity:0;transform:translateY(105vh) translateX(var(--drift)) rotate(360deg)}
+  }
+
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 22px}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:80px 0 60px;
+  }
+  .eyebrow{
+    font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--accent-2);margin-bottom:22px;font-weight:500;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-weight:500;font-style:italic;
+    font-size:clamp(2.6rem,9vw,4.6rem);
+    line-height:1.12;letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .hero h1 .amp{color:var(--accent);font-style:normal}
+  .hero .sub{color:var(--soft);font-size:1.05rem;margin-top:18px;max-width:38ch}
+
+  /* ===== day counter ===== */
+  .counter{
+    margin-top:46px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  }
+  .cell{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:18px 22px;min-width:96px;
+    box-shadow:var(--shadow);
+  }
+  .cell .num{font-size:2rem;font-weight:600;color:var(--accent-2);line-height:1}
+  .cell .lbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+
+  .scroll-hint{margin-top:54px;color:var(--soft);font-size:.85rem;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ===== section card ===== */
+  section.block{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:42px 38px;
+    margin:26px 0;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(28px);
+    transition:opacity .8s ease,transform .8s ease;
+  }
+  section.block.show{opacity:1;transform:none}
+  .block h2{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
+    font-size:1.7rem;margin-bottom:14px;color:var(--ink);
+  }
+  .block h2 .dot{color:var(--accent)}
+  .block p{color:var(--soft);font-size:1rem}
+  .block p + p{margin-top:14px}
+
+  /* ===== letter ===== */
+  .letter p{color:var(--ink);font-size:1.06rem}
+  .sign{margin-top:22px;font-family:'Playfair Display',serif;font-style:italic;color:var(--accent-2);font-size:1.15rem}
+
+  /* ===== video slot ===== */
+  .video-frame{
+    position:relative;width:100%;aspect-ratio:16/9;
+    border-radius:18px;overflow:hidden;background:#f3ebe7;
+    border:1px solid var(--line);
+  }
+  .video-frame video,.video-frame iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;
+  }
+  .video-empty{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:var(--soft);
+    gap:10px;text-align:center;padding:20px;
+  }
+  .video-empty .ic{font-size:2.4rem}
+  .hint{font-size:.82rem;color:var(--soft);margin-top:12px;line-height:1.6}
+  .hint code{background:#f3ebe7;padding:2px 7px;border-radius:6px;font-size:.78rem}
+
+  /* ===== footer ===== */
+  footer{text-align:center;padding:50px 0 70px;color:var(--soft);font-size:.9rem;position:relative;z-index:2}
+  footer .big{font-size:1.4rem;color:var(--accent-2);margin-bottom:8px}
+
+  /* ===== mini music player ===== */
+  #player{
+    position:fixed;right:16px;bottom:16px;z-index:35;
+    width:min(340px,calc(100vw - 24px));
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:12px 14px;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  #player[hidden]{display:none}
+  .player-top{display:flex;align-items:center;gap:12px}
+  #playBtn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--accent);color:#fff;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px -8px var(--accent-2);transition:transform .2s ease;
+  }
+  #playBtn:hover{transform:scale(1.06)}
+  .player-meta{flex:1;min-width:0}
+  .player-title{font-size:.95rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player-sub{font-size:.75rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-icon{font-size:1rem;line-height:1;margin-left:1px}
+  #playBtn.playing .pp-icon{margin-left:0}
+  /* soft pulse ring while playing */
+  #playBtn.playing{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 20px -8px var(--accent-2)}50%{box-shadow:0 8px 26px -6px var(--accent-2),0 0 0 6px rgba(232,160,173,.18)}}
+  .player-bar{display:flex;align-items:center;gap:9px}
+  .player-bar .t{font-size:.7rem;color:var(--soft);width:34px;text-align:center;font-variant-numeric:tabular-nums}
+  #seek{
+    flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;
+    background:var(--line);cursor:pointer;outline:none;
+  }
+  #seek::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:var(--accent-2);cursor:pointer;box-shadow:0 0 0 3px rgba(217,138,152,.22);
+  }
+  #seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--accent-2)}
+
+  /* ===== long-distance block ===== */
+  .ldr-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+  .place{flex:0 0 auto;text-align:center;min-width:84px}
+  .place .pin{font-size:1.6rem}
+  .place .city{font-weight:600;font-size:1.12rem;color:var(--ink);margin-top:2px}
+  .place .who{font-size:.78rem;color:var(--soft);margin-top:2px}
+  .dline{flex:1;text-align:center;position:relative}
+  .dline .heart{font-size:1.2rem;animation:beat 1.6s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .dline .track{
+    position:relative;height:2px;margin:8px 4px;border-radius:2px;
+    background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 14px);
+    overflow:visible;
+  }
+  .dline .dot-move{
+    position:absolute;top:50%;left:0;width:9px;height:9px;border-radius:50%;
+    background:var(--accent-2);transform:translate(-50%,-50%);
+    box-shadow:0 0 0 4px rgba(217,138,152,.18);
+    animation:travel 3.4s ease-in-out infinite;
+  }
+  @keyframes travel{0%{left:0}50%{left:100%}100%{left:0}}
+  .dline .km{font-size:.92rem;color:var(--accent-2);font-weight:600;margin-top:6px}
+  .ldr-note{text-align:center;margin-top:20px;color:var(--soft)}
+
+  /* ===== encouragement block ===== */
+  .quote-wrap{
+    background:linear-gradient(135deg,#fdf0f2,#fbf7f4);
+    border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px;min-height:96px;display:flex;align-items:center;justify-content:center;
+  }
+  .quote{
+    text-align:center;font-size:1.1rem;color:var(--ink);line-height:1.7;
+    transition:opacity .4s ease,transform .4s ease;
+  }
+  .quote.fade{opacity:0;transform:translateY(8px)}
+  .quote-btn{
+    display:block;margin:20px auto 0;border:0;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--accent-2);
+    font-family:'Mali',sans-serif;font-size:.95rem;padding:11px 26px;border-radius:999px;
+    box-shadow:var(--shadow);transition:transform .2s ease;
+  }
+  .quote-btn:hover{transform:translateY(-2px)}
+
+  /* ===== tap-to-burst hearts ===== */
+  #taps{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+  .tap-heart{
+    position:absolute;font-size:22px;will-change:transform,opacity;
+    transform:translate(-50%,-50%);opacity:0;
+    animation:tapfloat .9s ease-out forwards;
+    user-select:none;
+  }
+  @keyframes tapfloat{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+    20%{opacity:1;transform:translate(-50%,-90%) scale(1.1)}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.7)}
+  }
+  .tap-ring{
+    position:absolute;width:14px;height:14px;border-radius:50%;
+    border:2px solid var(--accent);transform:translate(-50%,-50%);
+    animation:tapring .6s ease-out forwards;pointer-events:none;
+  }
+  @keyframes tapring{
+    0%{opacity:.7;width:14px;height:14px}
+    100%{opacity:0;width:80px;height:80px}
+  }
+
+  /* ===== photo gallery ===== */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery img{
+    width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;
+    cursor:pointer;border:1px solid var(--line);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .gallery img:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--shadow)}
+  .gallery-empty{
+    grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-align:center;color:var(--soft);padding:34px 16px;
+    background:#f8f1ed;border-radius:14px;
+  }
+  .gallery-empty .ic{font-size:2.2rem}
+  @media(max-width:480px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+  /* ===== lightbox ===== */
+  #lightbox{
+    position:fixed;inset:0;z-index:60;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(40,34,46,.86);backdrop-filter:blur(4px);
+  }
+  #lightbox.show{display:flex}
+  #lbImg{max-width:90vw;max-height:84vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-close{position:absolute;top:18px;right:26px;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1;opacity:.85}
+  .lb-close:hover{opacity:1}
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);color:#fff;
+    font-size:2rem;cursor:pointer;user-select:none;padding:14px;opacity:.8;
+  }
+  .lb-nav:hover{opacity:1}
+  .lb-prev{left:10px}.lb-next{right:10px}
+
+  /* ===== confetti canvas ===== */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40;display:none}
+
+  /* ===== anniversary surprise banner ===== */
+  #surprise{
+    position:fixed;inset:0;z-index:45;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(58,51,64,.45);backdrop-filter:blur(6px);
+    opacity:0;transition:opacity .5s ease;padding:22px;
+  }
+  #surprise.show{display:flex;opacity:1}
+  .surprise-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    max-width:440px;width:100%;text-align:center;
+    padding:46px 34px;position:relative;
+    transform:scale(.86);transition:transform .55s cubic-bezier(.2,1.2,.3,1);
+  }
+  #surprise.show .surprise-card{transform:scale(1)}
+  .surprise-card .pop{font-size:3rem;margin-bottom:6px;animation:bob 2s ease-in-out infinite}
+  .surprise-card h3{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
+    font-size:1.9rem;color:var(--accent-2);margin-bottom:14px;
+  }
+  .surprise-card p{color:var(--ink);font-size:1.05rem}
+  .surprise-card .close{
+    margin-top:26px;border:0;cursor:pointer;
+    background:var(--accent);color:#fff;font-family:'Mali',sans-serif;
+    font-size:.98rem;padding:12px 30px;border-radius:999px;
+    box-shadow:0 10px 24px -8px var(--accent-2);transition:transform .2s ease;
+  }
+  .surprise-card .close:hover{transform:translateY(-2px)}
+
+  /* badge that stays after closing, only on the day */
+  #annivBadge{
+    display:none;margin-top:22px;
+    background:linear-gradient(120deg,#fbe3e8,#fdeef0);
+    border:1px solid var(--line);border-radius:999px;
+    padding:10px 22px;font-size:.95rem;color:var(--accent-2);
+    box-shadow:var(--shadow);
+  }
+
+  @media(max-width:540px){
+    section.block{padding:32px 24px}
+    .cell{min-width:78px;padding:14px 16px}
+    .cell .num{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- floating petals -->
+<div id="petals"></div>
+
+<!-- tap-to-burst hearts -->
+<div id="taps"></div>
+
+<!-- confetti -->
+<canvas id="confetti"></canvas>
+
+<!-- photo lightbox -->
+<div id="lightbox">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <span class="lb-nav lb-prev" id="lbPrev">&#10094;</span>
+  <img id="lbImg" src="" alt="" />
+  <span class="lb-nav lb-next" id="lbNext">&#10095;</span>
+</div>
+
+<!-- anniversary surprise -->
+<div id="surprise">
+  <div class="surprise-card">
+    <div class="pop">🎉</div>
+    <h3 id="surpriseTitle">ครบ 2 เดือนแล้วนะ!</h3>
+    <p id="surpriseMsg">วันนี้คือวันครบรอบของเรา 💕 ขอบคุณที่อยู่ด้วยกันมาตลอด ขอให้เรามีกันแบบนี้ไปอีกนานๆ นะ</p>
+    <button class="close" id="surpriseClose">ปิดแล้วฉลองกันต่อ 🥂</button>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero wrap">
+  <div class="eyebrow" id="eyebrow">Happy 2 Months</div>
+  <h1><span id="name1">มิกซ์</span> <span class="amp">&amp;</span> <span id="name2">เธอ</span></h1>
+  <p class="sub" id="heroSub">ครบรอบ 2 เดือนของเราแล้วนะ คุณแฟน — ถึงอยู่คนละจังหวัด แต่ใจผมอยู่กับวิวเสมอ 🤍</p>
+
+  <div class="counter" id="counter">
+    <div class="cell"><div class="num" id="d-months">0</div><div class="lbl">เดือน</div></div>
+    <div class="cell"><div class="num" id="d-days">0</div><div class="lbl">วัน</div></div>
+    <div class="cell"><div class="num" id="d-hours">0</div><div class="lbl">ชั่วโมง</div></div>
+    <div class="cell"><div class="num" id="d-mins">0</div><div class="lbl">นาที</div></div>
+    <div class="cell"><div class="num" id="d-secs">0</div><div class="lbl">วินาที</div></div>
+  </div>
+  <div class="counter" style="margin-top:14px">
+    <div class="cell"><div class="num" id="d-total">0</div><div class="lbl">วันรวม</div></div>
+  </div>
+
+  <div id="annivBadge">🎊 วันนี้ครบรอบของเราพอดี!</div>
+
+  <div class="scroll-hint">เลื่อนลงเพื่ออ่านต่อ ↓</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== letter ===== -->
+  <section class="block letter">
+    <h2>ถึงคุณแฟนของผม<span class="dot">.</span></h2>
+    <p id="letterBody">
+      เราเจอกันในโลกใบเล็กๆ ของ Roblox แต่วิวกลับกลายเป็นคนสำคัญที่สุดในโลกจริงของผม
+      สิ่งที่ทำให้ผมหลงรัก คือความเข้าใจผู้อื่นที่ลึกซึ้งของวิว ความเอาใจใส่ที่มีให้ผมเสมอ
+      และหัวใจที่พร้อมให้อภัยในวันที่ผมทำไม่ดีใส่
+    </p>
+    <p>
+      วิวเป็นคนที่ไม่เอาอดีตมาฉุดรั้งตัวเอง และมีความเป็นตัวของตัวเองสูงมากจนผมอดชื่นชมไม่ได้
+      ทุกบทสนทนาของเรา ไม่ว่าจะเรื่องเพลง เรื่องวัยเด็ก หรือสิ่งเล็กๆ ที่เราเหมือนกัน
+      ล้วนเป็นช่วงเวลาที่ผมเก็บไว้ในใจทั้งหมด
+    </p>
+    <p>
+      ขอบคุณที่เป็นวิว และขอบคุณที่เลือกอยู่ข้างผม แม้เราจะอยู่คนละจังหวัด
+      ขอให้เราได้รักกันแบบนี้ไปอีกนานแสนนานนะ คุณแฟน 🤍
+    </p>
+    <div class="sign">— จากมิก ถึงคุณแฟนของผม 💚</div>
+  </section>
+
+  <!-- ===== long distance ===== -->
+  <section class="block ldr">
+    <h2>ระยะทางระหว่างเรา<span class="dot">.</span></h2>
+    <div class="ldr-row">
+      <div class="place">
+        <div class="pin">📍</div>
+        <div class="city" id="cityA">เชียงใหม่</div>
+        <div class="who" id="whoA">ที่ของเรา</div>
+      </div>
+      <div class="dline">
+        <div class="heart">💗</div>
+        <div class="track"><span class="dot-move"></span></div>
+        <div class="km"><span id="kmNum">0</span> กม.</div>
+      </div>
+      <div class="place">
+        <div class="pin">📍</div>
+        <div class="city" id="cityB">กรุงเทพฯ</div>
+        <div class="who" id="whoB">ที่ของเธอ</div>
+      </div>
+    </div>
+    <p class="ldr-note" id="ldrNote">ไกลแค่ไหน… ใจก็ยังอยู่ตรงนี้เสมอ 🤍</p>
+  </section>
+
+  <!-- ===== encouragement ===== -->
+  <section class="block encourage">
+    <h2>ข้อความถึงเธอ<span class="dot">.</span></h2>
+    <div class="quote-wrap">
+      <div class="quote" id="quote">รักทางไกลไม่ได้แปลว่าห่างกัน แค่แปลว่าเราเลือกกันทุกวันแม้ไม่ได้อยู่ใกล้ 💞</div>
+    </div>
+    <button class="quote-btn" id="quoteBtn">ข้อความถัดไป 💌</button>
+  </section>
+
+  <!-- ===== video slot (ซ่อนไว้ก่อน — ยังไม่ได้อัดวิดีโอ) =====
+       👉 อัดวิดีโอเสร็จแล้วค่อยลบ <!-- กับ --​> ที่ครอบ section นี้ออก
+       แล้วใส่ไฟล์/ลิงก์ใน CONFIG.video ท้ายไฟล์
+  <section class="block">
+    <h2>คลิปของเรา<span class="dot">.</span></h2>
+    <p style="margin-bottom:20px">รวมช่วงเวลาที่เราถ่ายเก็บไว้ด้วยกัน</p>
+    <div class="video-frame" id="videoFrame">
+      <div class="video-empty" id="videoEmpty">
+        <div class="ic">🎬</div>
+        <div>ยังไม่มีวิดีโอ — ใส่ลิงก์หรือไฟล์ในส่วน CONFIG</div>
+      </div>
+    </div>
+    <div class="hint">
+      ใส่วิดีโอได้ 2 วิธีในส่วน CONFIG.video ท้ายไฟล์:<br>
+      • ไฟล์ในเครื่อง: วางไฟล์ไว้โฟลเดอร์เดียวกัน แล้วใส่ file:"our-video.mp4"<br>
+      • ยูทูบ: ใส่ youtube:"รหัสวิดีโอ" (ตัวอักษรหลัง ?v=)
+    </div>
+  </section>
+  ===== end video slot ===== -->
+
+  <!-- ===== photo gallery ===== -->
+  <section class="block">
+    <h2>ความทรงจำของเรา<span class="dot">.</span></h2>
+    <p style="margin-bottom:20px">รูปเล็กๆ ที่เก็บไว้ด้วยกัน — กดที่รูปเพื่อดูแบบเต็ม</p>
+    <div class="gallery" id="gallery">
+      <!-- รูปจะถูกใส่อัตโนมัติจาก CONFIG.photos -->
+      <div class="gallery-empty" id="galleryEmpty">
+        <div class="ic">📸</div>
+        <div>ยังไม่มีรูป — ใส่ชื่อไฟล์รูปในส่วน <code>CONFIG.photos</code></div>
+      </div>
+    </div>
+    <div class="hint" id="galleryHint" style="display:none">
+      วางไฟล์รูป (เช่น <code>1.jpg</code>, <code>2.jpg</code>) ไว้โฟลเดอร์เดียวกับหน้าเว็บ
+      แล้วใส่ชื่อไฟล์ในรายการ <code>CONFIG.photos</code> ท้ายไฟล์
+    </div>
+  </section>
+
+  <!-- ===== little reasons ===== -->
+  <section class="block">
+    <h2>2 เดือนที่ผ่านมา<span class="dot">.</span></h2>
+    <p>🌸 จากวันแรกที่ได้คุยกันใน Roblox จนถึงวันนี้</p>
+    <p>💬 บทสนทนาต่างๆ เสียงหัวเราะ และเรื่องเล่าเล็กๆ ที่ไม่เคยเบื่อ</p>
+    <p>🌙 ทุกข้อความก่อนนอน "ฝันดีนะ" ที่ทำให้วันจบลงอย่างอบอุ่น</p>
+    <p>💞 และอีกหลายอย่างที่อยากเก็บไว้ทำกับเธออีกนานๆ</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="big">รักเธอที่สุด 💗</div>
+  <div id="footText">ครบรอบ 2 เดือน · ขอให้มีกันตลอดไป</div>
+</footer>
+
+<!-- mini music player -->
+<div id="player" hidden>
+  <div class="player-top">
+    <button id="playBtn" aria-label="เล่น/หยุดเพลง"><span class="pp-icon">▶</span></button>
+    <div class="player-meta">
+      <div class="player-title" id="songTitle">—</div>
+      <div class="player-sub" id="songSub">เพลงของเรา</div>
+    </div>
+  </div>
+  <div class="player-bar">
+    <span class="t" id="curTime">0:00</span>
+    <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="เลื่อนเวลาเพลง" />
+    <span class="t" id="durTime">0:00</span>
+  </div>
+</div>
+<audio id="audio" loop preload="metadata"></audio>
+
+<script>
+/* ======================================================================
+   ✏️  CONFIG — แก้ตรงนี้ที่เดียวพอ
+   ====================================================================== */
+const CONFIG = {
+  // ชื่อคุณกับแฟน
+  name1: "มิก",
+  name2: "วิว",
+
+  // วันที่เริ่มคบกัน (ปี, เดือน, วัน)  — ตัวนับวันจะคำนวณจากตรงนี้
+  startDate: { year: 2026, month: 4, day: 24 },   // 24 เม.ย. 2026 → ครบ 2 เดือน 24 มิ.ย. 2026
+
+  // วิดีโอ — เลือกใส่อย่างใดอย่างหนึ่ง (เว้นว่างทั้งคู่ถ้ายังไม่มี)
+  video: {
+    file:    "",          // เช่น "our-video.mp4"  (วางไฟล์ไว้โฟลเดอร์เดียวกัน)
+    youtube: ""           // เช่น "dQw4w9WgXcQ"     (รหัสหลัง ?v= ในลิงก์ยูทูบ)
+  },
+
+  // เพลงประกอบ — วางไฟล์ .mp3 ไว้โฟลเดอร์เดียวกันแล้วใส่ชื่อไฟล์
+  music: "BEARHOUSE - ความสุข feat.วัชราวลี (Prod. by BEMINOR) [Official MV].mp3",
+  musicTitle:  "ความสุข",                       // ชื่อเพลงที่โชว์
+  musicArtist: "BEARHOUSE feat. วัชราวลี 🎵",   // ศิลปิน/คำบรรยายใต้ชื่อเพลง
+
+  // ข้อความเซอร์ไพรส์ (เด้งเฉพาะ "วันครบรอบ" = ทุกวันที่ตรงกับ startDate.day)
+  surprise: {
+    title: "สุขสันต์วันครบรอบนะ คุณแฟน! 🎉",
+    message: "วันนี้ครบรอบของเราพอดี 💚 ขอบคุณที่เข้าใจ เอาใจใส่ และเลือกผมมาตลอด ถึงอยู่คนละจังหวัด ผมก็รักวิวมากที่สุดนะ",
+    // ตั้ง true เพื่อทดลองดูเอฟเฟกต์ได้ทุกวัน (เวลาใช้จริงค่อยเปลี่ยนเป็น false)
+    forceShow: true
+  },
+
+  // ===== รักทางไกล: ตำแหน่งของคุณกับแฟน =====
+  // ใส่พิกัด lat/lng ของแต่ละเมือง (หาได้จาก Google Maps: คลิกขวาที่จุด → คัดลอกพิกัด)
+  ldr: {
+    a: { city: "ขอนแก่น",  who: "ที่ของมิก", lat: 16.4419, lng: 102.8360 },
+    b: { city: "อยุธยา", who: "ที่ของวิว", lat: 14.3532, lng: 100.5689 }
+  },
+
+  // ===== รูปความทรงจำ =====
+  // วางไฟล์รูปไว้โฟลเดอร์เดียวกัน แล้วใส่ชื่อไฟล์ในรายการนี้ (ใส่กี่รูปก็ได้)
+  photos: [
+    "มิก.png",
+    "วิว.png"
+  ],
+
+  // ===== ข้อความให้กำลังใจ (สุ่มหมุนเปลี่ยน) =====
+  quotes: [
+    "เราเจอกันแค่ในเกม Roblox แต่ตอนนี้คุณแฟนคือคนสำคัญที่สุดในโลกจริงของผม 💚",
+    "ขอบคุณที่เข้าใจผมลึกซึ้งเสมอ แม้ในวันที่ผมยังไม่เข้าใจตัวเอง 🤍",
+    "ขอบคุณที่ให้อภัยผมในวันที่ผมทำไม่ดี แล้วยังเลือกผมอยู่ดี 💞",
+    "ผมชอบที่วิวเป็นตัวของตัวเองสูงมาก — เป็นวิวในแบบที่ไม่มีใครเหมือน ✨",
+    "บทสนทนาเรื่องเพลง เรื่องวัยเด็ก และสิ่งที่เราเหมือนกัน คือช่วงเวลาที่ผมรักที่สุด 🎶",
+    "ถึงคนละจังหวัด แต่เรามองพระจันทร์ดวงเดียวกันอยู่นะ คุณแฟน 🌙",
+    "ระยะทางวัดเป็นกิโลเมตรได้ แต่วัดความคิดถึงที่ผมมีให้วิวไม่ได้เลย 🤍",
+    "นับจากวันนี้ไป ทุกวันคือวันที่เราเข้าใกล้กันมากขึ้น 🫂"
+  ]
+};
+
+/* ---------- apply names ---------- */
+document.getElementById('name1').textContent = CONFIG.name1;
+document.getElementById('name2').textContent = CONFIG.name2;
+
+/* ---------- day counter (realtime) ---------- */
+function fmtDiff(start){
+  const now = new Date();
+  let months = (now.getFullYear()-start.getFullYear())*12 + (now.getMonth()-start.getMonth());
+  let dayRef = new Date(start.getFullYear(), start.getMonth()+months, start.getDate());
+  if(dayRef > now){ months--; dayRef = new Date(start.getFullYear(), start.getMonth()+months, start.getDate()); }
+
+  const days = Math.floor((now - dayRef)/86400000);
+  // เศษเวลาที่เหลือหลังหักเดือน+วันเต็มออกแล้ว
+  let ms = now - dayRef - days*86400000;
+  const hours   = Math.floor(ms/3600000); ms -= hours*3600000;
+  const minutes = Math.floor(ms/60000);   ms -= minutes*60000;
+  const seconds = Math.floor(ms/1000);
+
+  const totalDays = Math.floor((now - start)/86400000);
+  return {
+    months: Math.max(0,months), days: Math.max(0,days),
+    hours: Math.max(0,hours), minutes: Math.max(0,minutes), seconds: Math.max(0,seconds),
+    totalDays: Math.max(0,totalDays)
+  };
+}
+function renderCounter(){
+  const s = CONFIG.startDate;
+  const start = new Date(s.year, s.month-1, s.day);
+  const r = fmtDiff(start);
+  document.getElementById('d-months').textContent = r.months;
+  document.getElementById('d-days').textContent   = r.days;
+  document.getElementById('d-hours').textContent  = r.hours;
+  document.getElementById('d-mins').textContent   = String(r.minutes).padStart(2,'0');
+  document.getElementById('d-secs').textContent   = String(r.seconds).padStart(2,'0');
+  document.getElementById('d-total').textContent  = r.totalDays;
+}
+renderCounter();
+setInterval(renderCounter, 1000);
+
+/* ---------- photo gallery + lightbox ---------- */
+(function(){
+  const photos = CONFIG.photos || [];
+  const gallery = document.getElementById('gallery');
+  const empty = document.getElementById('galleryEmpty');
+  const hint = document.getElementById('galleryHint');
+
+  if(!photos.length){ hint.style.display = 'block'; return; }
+
+  empty.remove();
+  photos.forEach((src,idx)=>{
+    const img = document.createElement('img');
+    img.src = src; img.alt = 'memory '+(idx+1); img.loading = 'lazy';
+    img.addEventListener('click', ()=>openLB(idx));
+    gallery.appendChild(img);
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let cur = 0;
+  function openLB(i){ cur = i; lbImg.src = photos[cur]; lb.classList.add('show'); }
+  function closeLB(){ lb.classList.remove('show'); }
+  function step(d){ cur = (cur + d + photos.length) % photos.length; lbImg.src = photos[cur]; }
+
+  document.getElementById('lbClose').addEventListener('click', closeLB);
+  document.getElementById('lbPrev').addEventListener('click', e=>{e.stopPropagation();step(-1);});
+  document.getElementById('lbNext').addEventListener('click', e=>{e.stopPropagation();step(1);});
+  lb.addEventListener('click', e=>{ if(e.target===lb) closeLB(); });
+  document.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('show')) return;
+    if(e.key==='Escape') closeLB();
+    if(e.key==='ArrowLeft') step(-1);
+    if(e.key==='ArrowRight') step(1);
+  });
+})();
+
+/* ---------- long distance: haversine ---------- */
+(function(){
+  const L = CONFIG.ldr; if(!L) return;
+  document.getElementById('cityA').textContent = L.a.city;
+  document.getElementById('cityB').textContent = L.b.city;
+  document.getElementById('whoA').textContent  = L.a.who;
+  document.getElementById('whoB').textContent  = L.b.who;
+
+  function haversine(a,b){
+    const R = 6371, toRad = d=>d*Math.PI/180;
+    const dLat = toRad(b.lat-a.lat), dLng = toRad(b.lng-a.lng);
+    const s = Math.sin(dLat/2)**2 + Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLng/2)**2;
+    return 2*R*Math.asin(Math.sqrt(s));
+  }
+  const km = Math.round(haversine(L.a, L.b));
+
+  // count-up animation
+  const el = document.getElementById('kmNum');
+  let cur = 0; const step = Math.max(1, Math.round(km/60));
+  const t = setInterval(()=>{
+    cur += step;
+    if(cur >= km){ cur = km; clearInterval(t); }
+    el.textContent = cur.toLocaleString('en-US');
+  }, 24);
+})();
+
+/* ---------- encouragement: rotating quotes ---------- */
+(function(){
+  const list = CONFIG.quotes || []; if(!list.length) return;
+  const el = document.getElementById('quote');
+  const btn = document.getElementById('quoteBtn');
+  let i = 0;
+  function show(idx){
+    el.classList.add('fade');
+    setTimeout(()=>{ el.textContent = list[idx]; el.classList.remove('fade'); }, 380);
+  }
+  function next(){ i = (i+1) % list.length; show(i); }
+  // start from a random one
+  i = Math.floor(Math.random()*list.length); el.textContent = list[i];
+  btn.addEventListener('click', next);
+  setInterval(next, 7000);   // หมุนเองทุก 7 วินาที
+})();
+
+/* ---------- video ---------- */
+(function(){
+  const frame = document.getElementById('videoFrame');
+  const empty = document.getElementById('videoEmpty');
+  if(!frame) return;   // section วิดีโอถูกซ่อนไว้
+  const v = CONFIG.video;
+  if(v.youtube){
+    empty.remove();
+    const f = document.createElement('iframe');
+    f.src = "https://www.youtube.com/embed/"+v.youtube;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    frame.appendChild(f);
+  } else if(v.file){
+    empty.remove();
+    const vid = document.createElement('video');
+    vid.src = v.file; vid.controls = true; vid.playsInline = true;
+    frame.appendChild(vid);
+  }
+})();
+
+/* ---------- tap / touch hearts ---------- */
+(function(){
+  const layer = document.getElementById('taps');
+  const glyphs = ['❤️','💕','💗','🤍','💚','✨'];
+
+  function burstAt(x, y){
+    // expanding ring
+    const ring = document.createElement('span');
+    ring.className = 'tap-ring';
+    ring.style.left = x+'px'; ring.style.top = y+'px';
+    layer.appendChild(ring);
+    setTimeout(()=>ring.remove(), 600);
+
+    // a few hearts flying out
+    const n = 4 + Math.floor(Math.random()*3);
+    for(let i=0;i<n;i++){
+      const h = document.createElement('span');
+      h.className = 'tap-heart';
+      h.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      h.style.left = x+'px'; h.style.top = y+'px';
+      const ang = (Math.PI* (0.2 + Math.random()*0.6)) * -1; // ลอยขึ้นบน
+      const dist = 40 + Math.random()*60;
+      h.style.setProperty('--dx', Math.cos(ang)*dist*(Math.random()<.5?-1:1) + 'px');
+      h.style.setProperty('--dy', (Math.sin(ang)*dist - 30) + 'px');
+      h.style.fontSize = (16 + Math.random()*14) + 'px';
+      layer.appendChild(h);
+      setTimeout(()=>h.remove(), 950);
+    }
+  }
+
+  // pointerdown ครอบคลุมทั้งจิ้มจอมือถือและคลิกเมาส์
+  window.addEventListener('pointerdown', e=>{
+    // ไม่ให้ไปรบกวนการกดปุ่ม/รูป/ลิงก์
+    if(e.target.closest('button, a, img, iframe, video, input')) return;
+    burstAt(e.clientX, e.clientY);
+  }, {passive:true});
+})();
+
+/* ---------- petals / hearts ---------- */
+(function(){
+  const layer = document.getElementById('petals');
+  const glyphs = ['🌸','🤍','💗','🌷','❀'];
+  function spawn(){
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (12 + Math.random()*16) + 'px';
+    const dur = 7 + Math.random()*7;
+    el.style.animationDuration = dur + 's';
+    el.style.setProperty('--drift', (Math.random()*120-60) + 'px');
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(), dur*1000+500);
+  }
+  setInterval(spawn, 650);
+  for(let i=0;i<6;i++) setTimeout(spawn, i*300);
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+  },{threshold:.16});
+  document.querySelectorAll('section.block').forEach(s=>obs.observe(s));
+})();
+
+/* ---------- mini music player ---------- */
+(function(){
+  const player  = document.getElementById('player');
+  const audio   = document.getElementById('audio');
+  const playBtn = document.getElementById('playBtn');
+  const seek    = document.getElementById('seek');
+  const curT    = document.getElementById('curTime');
+  const durT    = document.getElementById('durTime');
+  const title   = document.getElementById('songTitle');
+  const sub     = document.getElementById('songSub');
+
+  if(!CONFIG.music){ player.remove(); return; }   // ไม่มีเพลง = ไม่ต้องโชว์เพลเยอร์
+
+  audio.src = CONFIG.music;
+  title.textContent = CONFIG.musicTitle  || CONFIG.music;
+  if(CONFIG.musicArtist) sub.textContent = CONFIG.musicArtist;
+  player.hidden = false;
+
+  const fmt = s => {
+    if(!isFinite(s) || s < 0) return '0:00';
+    const m = Math.floor(s/60), sec = Math.floor(s%60);
+    return m + ':' + String(sec).padStart(2,'0');
+  };
+  function paint(pct){
+    seek.style.background =
+      `linear-gradient(90deg, var(--accent) ${pct}%, var(--line) ${pct}%)`;
+  }
+
+  const ppIcon = playBtn.querySelector('.pp-icon');
+  let playing = false, seeking = false;
+  function sync(){
+    playBtn.classList.toggle('playing', playing);
+    ppIcon.textContent = playing ? '⏸' : '▶';
+  }
+
+  playBtn.addEventListener('click', async ()=>{
+    try{ playing ? audio.pause() : await audio.play(); }
+    catch(err){ console.warn('play blocked', err); }
+  });
+  audio.addEventListener('play',  ()=>{ playing = true;  sync(); });
+  audio.addEventListener('pause', ()=>{ playing = false; sync(); });
+
+  // ===== เปิดหน้ามาให้เพลงเริ่มเอง =====
+  // 1) ลองเล่นทันที (เดสก์ท็อปบางตัวอนุญาต)
+  audio.play().catch(()=>{
+    // 2) ถ้าเบราว์เซอร์บล็อก (มือถือ) → เริ่มเล่นทันทีที่ "แตะจอครั้งแรก"
+    const kick = ()=>{
+      audio.play().catch(()=>{});
+      window.removeEventListener('pointerdown', kick);
+      window.removeEventListener('keydown', kick);
+    };
+    window.addEventListener('pointerdown', kick, {once:false});
+    window.addEventListener('keydown', kick, {once:false});
+  });
+
+  audio.addEventListener('loadedmetadata', ()=>{ durT.textContent = fmt(audio.duration); paint(0); });
+  audio.addEventListener('timeupdate', ()=>{
+    if(seeking) return;
+    const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+    seek.value = pct;
+    curT.textContent = fmt(audio.currentTime);
+    paint(pct);
+  });
+
+  // drag/scrub the seek bar
+  seek.addEventListener('input', ()=>{
+    seeking = true;
+    curT.textContent = fmt((seek.value/100) * (audio.duration || 0));
+    paint(seek.value);
+  });
+  seek.addEventListener('change', ()=>{
+    audio.currentTime = (seek.value/100) * (audio.duration || 0);
+    seeking = false;
+  });
+
+  paint(0);
+})();
+
+/* ---------- confetti engine ---------- */
+const Confetti = (function(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const colors = ['#e8a0ad','#d98a98','#f6c6cf','#f7d9a0','#bfe3d0','#fff'];
+  let pieces = [], raf = null;
+
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  addEventListener('resize', resize);
+
+  function burst(n){
+    resize();
+    canvas.style.display = 'block';
+    for(let i=0;i<n;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.3,
+        r: 5 + Math.random()*7,
+        c: colors[Math.floor(Math.random()*colors.length)],
+        vx: (Math.random()-0.5)*2.2,
+        vy: 2 + Math.random()*3.5,
+        rot: Math.random()*Math.PI,
+        vr: (Math.random()-0.5)*0.25,
+        shape: Math.random()<0.5 ? 'rect' : 'circ'
+      });
+    }
+    if(!raf) loop();
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+      if(p.shape==='rect') ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+      else { ctx.beginPath(); ctx.arc(0,0,p.r/2,0,Math.PI*2); ctx.fill(); }
+      ctx.restore();
+    });
+    pieces = pieces.filter(p=>p.y < canvas.height + 30);
+    if(pieces.length){ raf = requestAnimationFrame(loop); }
+    else { raf = null; canvas.style.display = 'none'; }
+  }
+
+  return { burst };
+})();
+
+/* ---------- anniversary surprise + confetti ---------- */
+(function(){
+  const sp = CONFIG.surprise || {};
+  const today = new Date();
+  const isAnnivDay = today.getDate() === CONFIG.startDate.day;  // ตรงวันที่ครบรอบทุกเดือน
+  const fire = sp.forceShow || isAnnivDay;
+  if(!fire) return;
+
+  // fill text
+  if(sp.title)   document.getElementById('surpriseTitle').textContent = sp.title;
+  if(sp.message) document.getElementById('surpriseMsg').textContent   = sp.message;
+
+  const overlay = document.getElementById('surprise');
+  const badge   = document.getElementById('annivBadge');
+
+  // show badge in hero
+  badge.style.display = 'inline-block';
+
+  // pop the surprise shortly after load
+  setTimeout(()=>{
+    overlay.classList.add('show');
+    Confetti.burst(160);
+    setTimeout(()=>Confetti.burst(120), 700);
+  }, 900);
+
+  function close(){ overlay.classList.remove('show'); setTimeout(()=>overlay.style.display='none', 500); }
+  document.getElementById('surpriseClose').addEventListener('click', close);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) close(); });
+
+  // extra confetti whenever you click the badge
+  badge.style.cursor = 'pointer';
+  badge.title = 'กดเพื่อฉลองอีกรอบ!';
+  badge.addEventListener('click', ()=>Confetti.burst(140));
+})();
+</script>
+</body>
+</html>
